@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Update Violation Status</h2>
+{% if violation %}
+    <p><strong>Vehicle Number:</strong> {{ violation.vehicle_number }}</p>
+    <p><strong>Violation Type:</strong> {{ violation.violation_type }}</p>
+    <p><strong>Location:</strong> {{ violation.location }}</p>
+    <p><strong>Date:</strong> {{ violation.date }}</p>
+    <p><strong>Fine Amount:</strong> ${{ violation.fine_amount }}</p>
+    <p><strong>Current Status:</strong> {{ violation.status }}</p>
+    
+    {% if violation.status == 'Unpaid' %}
+        <form method="POST" action="{{ url_for('update_status', violation_id=violation.id) }}">
+            <button type="submit" class="btn btn-success">Mark as Paid</button>
+        </form>
+    {% else %}
+        <p class="text-success">This violation is already marked as Paid.</p>
+    {% endif %}
+{% else %}
+    <p>Violation not found.</p>
+{% endif %}
+<a href="{{ url_for('view_history') }}" class="btn btn-secondary">Back to History</a>
+{% endblock %}

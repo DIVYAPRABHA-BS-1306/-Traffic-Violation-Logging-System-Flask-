@@ -1,0 +1,214 @@
+/* Base & Typography */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #1313e7 10%, #9fecaf 90%);
+  color: #da8517;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Navbar */
+.navbar {
+  background: #16a2c2 !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35);
+  border-radius: 0 0 1rem 1rem;
+}
+
+.navbar-brand span {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #edf2ff;
+}
+
+.nav-link {
+  color: #d3d6f4 !important;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #0a0504 !important;
+}
+
+/* Container main */
+main.container {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 2.5rem 2.5rem 3rem;
+  box-shadow: 0 20px 40px rgb(12 13 74 / 0.55);
+}
+
+/* Cards */
+.card {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.3);
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 60px rgb(0 0 0 / 0.6);
+}
+
+/* Form Controls */
+.form-control {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 0.75rem;
+  color: #d3d6f4;
+  padding: 0.75rem 1.25rem;
+  font-weight: 500;
+  width: 100%;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px #bfc430;
+  color: #eef0ff;
+  outline: none;
+}
+
+/* Labels */
+label {
+  color: #d3d6f4;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(45deg, #6c63ff, #434aa8);
+  border: none;
+  border-radius: 2rem;
+  font-weight: 600;
+  padding: 0.6rem 2rem;
+  color: #f0f0f5;
+  box-shadow: 0 6px 15px rgb(108 99 255 / 0.7);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(90deg, #5353d8, #6c63ff);
+  box-shadow: 0 10px 25px rgb(108 99 255 / 0.9);
+  color: #e6e7ff;
+  outline: none;
+}
+
+.btn-success {
+  background: linear-gradient(45deg, #27b85f, #3dcc85);
+  border: none;
+  border-radius: 2rem;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  box-shadow: 0 6px 12px rgba(39, 184, 95, 0.7);
+  color: #ebfff2;
+  transition: all 0.3s ease;
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background: linear-gradient(90deg, #3dcc85, #27b85f);
+  box-shadow: 0 10px 20px rgba(39, 184, 95, 0.9);
+  color: #dfffe0;
+  outline: none;
+}
+
+.btn-info {
+  background: linear-gradient(45deg, #4e75e6, #799be6);
+  border: none;
+  border-radius: 2rem;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  box-shadow: 0 6px 12px rgba(78, 117, 230, 0.7);
+  color: #e6ebff;
+  transition: background 0.3s ease;
+}
+
+.btn-info:hover,
+.btn-info:focus {
+  background: linear-gradient(90deg, #799be6, #4e75e6);
+  box-shadow: 0 10px 20px rgba(78, 117, 230, 0.9);
+  color: #c8d3ff;
+  outline: none;
+}
+
+/* Table Styles */
+.table {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 1rem;
+  color: #d3d6f4;
+  box-shadow: 0 12px 32px rgb(12 13 74 / 0.5);
+}
+
+.table thead th {
+  border-bottom: 2px solid #6c63ff;
+  color: #fafaff;
+  font-weight: 700;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(108, 99, 255, 0.15);
+  color: #eef0ff;
+  cursor: pointer;
+}
+
+.badge {
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-success {
+  background-color: #27b85f !important;
+  color: #e9f9ee !important;
+  box-shadow: 0 0 10px #27b85f88;
+}
+
+.badge-warning {
+  background-color: #eda500 !important;
+  color: #fff6d7 !important;
+  box-shadow: 0 0 10px #eda50088;
+}
+
+/* Alerts */
+.alert {
+  border-radius: 1rem;
+  font-weight: 600;
+}
+
+/* Footer */
+footer {
+  background: #373f8a;
+  box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.3);
+  color: #b3b9ff;
+  font-weight: 500;
+  border-radius: 0 0 1rem 1rem;
+  margin-top: 4rem;
+}
+
+/* Card Header */
+.card-header {
+  background: linear-gradient(45deg, #6c63ff, #434aa8);
+  color: white;
+  font-weight: 700;
+  font-size: 1.25rem;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 6px 15px rgb(108 99 255 / 0.6);
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  main.container {
+    padding: 1.5rem 1rem 2rem;
+  }
+}

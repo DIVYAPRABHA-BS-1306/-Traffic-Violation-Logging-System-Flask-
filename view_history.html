@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card mx-auto" style="max-width: 1000px;">
+  <div class="card-header">
+    <i class="bi bi-card-list me-2"></i> Violation History
+  </div>
+  <div class="card-body">
+    <form method="POST" class="row g-3 mb-4 align-items-end">
+      <div class="col-md-3">
+        <label for="vehicle_number" class="form-label">Vehicle Number</label>
+        <input type="text" name="vehicle_number" id="vehicle_number" class="form-control" placeholder="Enter vehicle number" />
+      </div>
+      <div class="col-md-2">
+        <label for="start_date" class="form-label">Start Date</label>
+        <input type="date" name="start_date" id="start_date" class="form-control" />
+      </div>
+      <div class="col-md-2">
+        <label for="end_date" class="form-label">End Date</label>
+        <input type="date" name="end_date" id="end_date" class="form-control" />
+      </div>
+      <div class="col-md-2">
+        <label for="status" class="form-label">Status</label>
+        <select name="status" id="status" class="form-select">
+          <option selected value="">All</option>
+          <option>Paid</option>
+          <option>Unpaid</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <label for="violation_type" class="form-label">Violation Type</label>
+        <select name="violation_type" id="violation_type" class="form-select">
+          <option selected value="">All</option>
+          <option>No Helmet</option>
+          <option>Overspeeding</option>
+          <option>Parking Violation</option>
+        </select>
+      </div>
+      <div class="col-md-1 d-grid">
+        <button type="submit" class="btn btn-primary btn-block">
+          <i class="bi bi-funnel-fill"></i> Filter
+        </button>
+      </div>
+    </form>
+
+    <div class="table-responsive rounded-3 shadow-sm" style="overflow-x:auto;">
+      <table class="table table-dark table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Vehicle</th>
+            <th>Type</th>
+            <th>Location</th>
+            <th>Date</th>
+            <th>Fine ($)</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for v in violations %}
+          <tr>
+            <td>{{ v.id }}</td>
+            <td>{{ v.vehicle_number }}</td>
+            <td>{{ v.violation_type }}</td>
+            <td>{{ v.location }}</td>
+            <td>{{ v.date }}</td>
+            <td>{{ "%.2f"|format(v.fine_amount) }}</td>
+            <td>
+              <span class="badge
+                {% if v.status == 'Paid' %}
+                  bg-success
+                {% else %}
+                  bg-warning text-dark
+                {% endif %}
+              ">
+                {{ v.status }}
+              </span>
+            </td>
+            <td class="d-flex gap-2">
+              {% if v.status == 'Unpaid' %}
+              <form method="POST" action="{{ url_for('update_status', violation_id=v.id) }}">
+                <button type="submit" class="btn btn-success btn-sm" title="Mark Paid">
+                  <i class="bi bi-check2-circle"></i>
+                </button>
+              </form>
+              {% endif %}
+              <a href="{{ url_for('status', violation_id=v.id) }}" class="btn btn-info btn-sm" title="View Status">
+                <i class="bi bi-qr-code-scan"></i>
+              </a>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" class="text-center text-muted">No violation records found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
